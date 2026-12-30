@@ -59,3 +59,37 @@ Internet access is required for the data services. The app opens in your browser
 ## Limitations
 
 This is an educational prototype using modeled API data rather than direct sensor measurements. Forecasts and ML outputs are exploratory; they are not official pollution readings or medical advice. Map boundaries are for visualization and do not represent an official territorial position.
+
+
+## Screenshots
+
+Real application screenshots captured on December 30, 2026. Values shown are illustrative snapshots of modeled air-quality data.
+
+### Welcome screen
+
+<img width="1536" height="776" alt="clipboard" src="https://github.com/user-attachments/assets/90505ada-b5f0-428f-9805-327f3080ba21" />
+
+
+### India map and location details (Delhi)
+
+<img width="1536" height="776" alt="clipboard" src="https://github.com/user-attachments/assets/d8e8078a-854f-4471-9b2b-8fa576052412" />
+
+
+### Atmospheric health monitor (Delhi)
+
+<img width="1536" height="776" alt="clipboard" src="https://github.com/user-attachments/assets/5cedc001-c5ce-4991-8393-e29080d9d5c2" />
+
+
+### AQI trends and pollutant dashboard
+
+<img width="1536" height="776" alt="clipboard" src="https://github.com/user-attachments/assets/d832e7cd-babd-4b16-b228-971733435ac2" />
+
+
+### World map
+
+<img width="1536" height="776" alt="clipboard" src="https://github.com/user-attachments/assets/4810cbe5-3ac1-49ea-9e3b-7e0d3fc23655" />
+
+
+### Seven-day particulate forecast and data table (London)
+
+<img width="1536" height="776" alt="clipboard" src="https://github.com/user-attachments/assets/92022085-07c4-4f9e-b323-fcc27cab7a69" />

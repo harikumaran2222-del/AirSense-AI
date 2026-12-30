@@ -1,5 +1,7 @@
 # AirSense AI 🌍
 
+**Live demo:** [Open AirSense AI](https://airsense-ai-harish.streamlit.app/)
+
 **Air quality monitoring and prediction system** — a Python/Streamlit student project by S Harish, developed with AI assistance.
 
 Explore modeled air-quality data, compare locations, visualize pollution trends and experiment with machine-learning forecasts in an interactive dashboard.

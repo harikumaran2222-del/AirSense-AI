@@ -19,6 +19,9 @@ Python · Streamlit · Pandas · NumPy · Plotly · Folium · scikit-learn · Re
 
 ## Run locally
 
+**Tested environment:** Python 3.13.14 on Windows. Python 3.13 is recommended for the pinned dependencies.
+
+
 Clone or download this repository, open its folder in a terminal, and run:
 
 ```bash

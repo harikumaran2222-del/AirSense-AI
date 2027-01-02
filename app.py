@@ -1323,7 +1323,7 @@ def mini_assistant(current,df,location):
     insight("AirSense Mini Assistant",["Ask about the current location, pollution and forecast."],robot=True)
     with st.expander("Open mini assistant",expanded=False):
         prompts=["What does the current AQI mean?","Explain PM2.5 and PM10","What is the forecast risk?","Where does the data come from?"]
-        question=st.selectbox("Quick question",prompts,key="air_mini_prompt")
+        question=st.radio("Quick question",prompts,key="air_mini_prompt",on_change=lambda: st.session_state.__setitem__("air_mini_custom",""))
         custom=st.text_input("Or ask an AQI question",max_chars=180,key="air_mini_custom")
         st.info(assistant_answer(custom or question,current,df,location))
         st.caption("Rule-based assistant using displayed data, not a general-purpose AI or medical advisor.")

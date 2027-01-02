@@ -858,6 +858,69 @@ html.air-low-fps .atmosphere-scenes .scene-bridge-flow {animation-play-state:pau
 .stApp [data-testid="stColumn"]:nth-child(2) [data-testid="stPlotlyChart"]{
   background:radial-gradient(ellipse at 92% 0%,#6f8d8540,transparent 50%),linear-gradient(148deg,#263a3abb,#18222aeb 70%)!important;
 }
+/* AIRSENSE_STUDIO_MOTION: angular airflow traces replace oval ornaments. */
+.stApp [data-testid="stMetric"]{
+  --air-card-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNhOGUyZDIiIHN0cm9rZS13aWR0aD0iMS41IiBvcGFjaXR5PSIuNzUiPjxwYXRoIGQ9Ik0yIDcwaDI0bDktMTQgMTQgMTggMTgtMzUgMTUgMjBoMjFsMTAtMTUgMTUgMTVoMzAiLz48cGF0aCBkPSJNMTggOTFoMTI2IiBvcGFjaXR5PSIuNDUiLz48cGF0aCBkPSJNMTAwIDIwaDQ0bS0xMi03IDEyIDctMTIgNyIgb3BhY2l0eT0iLjUiLz48L2c+PC9zdmc+");
+  border-radius:23px!important;min-height:110px!important;
+  background:linear-gradient(115deg,#394650cc,#18242de9 63%,#26343edb)!important;
+}
+.stApp [data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"]{--air-card-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmOWQ1YTEiIHN0cm9rZS13aWR0aD0iMS4zIiBvcGFjaXR5PSIuNyI+PHBhdGggZD0iTTUgODRoMjRWNjdoMTlWNTJoMTlWMzNoMjBWMjNoMTkiLz48cGF0aCBkPSJNNSA5NGgxNDVNMTA4IDIzaDMwbS04LTggOCA4LTggOCIgb3BhY2l0eT0iLjUiLz48cGF0aCBkPSJNMTA2IDM5aDMyTTEwNiA0OGgyNE0xMDYgNTdoMTYiIG9wYWNpdHk9Ii40Ii8+PC9nPjwvc3ZnPg==");}
+.stApp [data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"]{--air-card-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIj48ZyBmaWxsPSIjY2FkM2ZjIiBvcGFjaXR5PSIuNTYiPjxwYXRoIGQ9Ik0xNSA2MGg1djVoLTV6TTM3IDQyaDd2N2gtN3pNNTggNzNoNHY0aC00ek03MiAyOWg1djVoLTV6TTEwMCA1Nmg2djZoLTZ6TTEyNCAzNWg0djRoLTR6TTEzOSA3NWg2djZoLTZ6TTg1IDg0aDN2M2gtM3oiLz48L2c+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjY2FkM2ZjIiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iLjQ1Ij48cGF0aCBkPSJNNCA4OCA0OCA1M2wyNyAxNyAzOC0zMyA0MCAxNE0yMiAyNmw0MCAxMyAyOC0xOSAzNSA2Ii8+PC9nPjwvc3ZnPg==");}
+.stApp [data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"]{--air-card-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTAwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmM2I4YjgiIHN0cm9rZS13aWR0aD0iMS40IiBvcGFjaXR5PSIuNjMiPjxwYXRoIGQ9Ik0yIDc1aDIzbDI1LTIyaDM4bDIyLTIyaDQyTTUgODdoNDJsMjUtMjJoMzlsMTQtMTVoMjhNMTggNTBoMjNsMjAtMjBoMzNNMTM4IDIzbDE0IDgtMTQgOCIvPjwvZz48L3N2Zz4=");}
+.stApp [data-testid="stMetric"]::after{
+ content:"";position:absolute!important;z-index:-1;pointer-events:none;right:-5px;top:8px;width:min(43%,160px);height:90px;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:var(--air-card-art) center/contain no-repeat!important;
+ opacity:.46;transform:none;animation:air-card-flow 7s ease-in-out infinite alternate;
+}
+.stApp [data-testid="stMetric"]::before{
+ content:"";position:absolute;pointer-events:none;z-index:0;top:0;left:0;width:44%;height:2px;
+ background:linear-gradient(90deg,transparent,var(--card-edge),transparent);
+ animation:air-card-scan 5s ease-in-out infinite;
+}
+.stApp [data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"]::after{animation-delay:-1.4s;}
+.stApp [data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"]::after{animation-delay:-2.6s;}
+.stApp [data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"]::after{animation-delay:-3.8s;}
+.stApp [data-testid="stPlotlyChart"]{
+ border-radius:24px!important;position:relative!important;
+ background:linear-gradient(147deg,#34434ed9,#14222ce9 65%,#263943db)!important;
+}
+.stApp [data-testid="stPlotlyChart"]::before{
+ content:"";position:absolute;pointer-events:none;top:0;left:0;width:42%;height:2px;z-index:0;
+ background:linear-gradient(90deg,transparent,#bde2dfb0,transparent);
+ animation:air-card-scan 6s ease-in-out infinite;
+}
+.stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button{
+ position:relative!important;background:linear-gradient(150deg,#4d6572,#172c36 68%,#10232b)!important;
+ border:1.5px solid #bbdfdfb0!important;border-radius:19px!important;overflow:hidden!important;
+}
+.stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button p{font-size:1px!important;color:transparent!important;line-height:0!important;}
+.stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button::before{
+ content:"";position:absolute;inset:7px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgYXJpYS1oaWRkZW49InRydWUiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNoZWxsIiB4MT0iMTEiIHkxPSI4IiB4Mj0iNTIiIHkyPSI1OCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNmM2Y4ZmEiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2E4YmZjYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQwNWI2OCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ2aXNvciIgeDE9IjE4IiB5MT0iMjEiIHgyPSI0OCIgeTI9IjQzIj48c3RvcCBzdG9wLWNvbG9yPSIjMjMzYzQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDYxNDFmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxwYXRoIGQ9Ik0yMyAxMGgxOGwyIDUgNyAyIDcgMTJ2MTdMNDcgNTVIMTdMNyA0NlYyOWw3LTEyIDctMnoiIGZpbGw9InVybCgjc2hlbGwpIiBzdHJva2U9IiNlMWYwZjUiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik05IDI5aDV2MTVIOXpNNTAgMjloNXYxNWgtNXoiIGZpbGw9IiMyZjRlNWMiLz4KPHBhdGggZD0iTTE3IDIybDYtNGgxOGw2IDQgNSA5djExbC02IDZIMThsLTYtNlYzMXoiIGZpbGw9InVybCgjdmlzb3IpIiBzdHJva2U9IiM3MTkzYTEiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0xOCAyN2w1LTRoMThsNSA0IiBzdHJva2U9IiNmNGZjZmYiIG9wYWNpdHk9Ii4zMiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KPHBhdGggY2xhc3M9ImJvdC1leWUiIGQ9Ik0yMCAzMmg4djVoLTh6TTM2IDMyaDh2NWgtOHoiIGZpbGw9IiNhMmZmZTUiLz4KPHBhdGggZD0iTTI3IDQzaDEwIiBzdHJva2U9IiM2ZDk5OWMiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik0yNCA1MWgxNk0yOCA5VjVoOHY0IiBzdHJva2U9IiNjOGViZWIiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik0xMiA0NWw1IDVNNTIgNDVsLTUgNSIgc3Ryb2tlPSIjOTRlNGQzIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8L3N2Zz4=") center/contain no-repeat;
+ pointer-events:none;animation:air-robot-hover 4.5s ease-in-out infinite;
+}
+.stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button::after{
+ content:"";position:absolute;inset:auto 15px 3px;height:2px;border-radius:1px;background:#a2ffe5;opacity:.8;
+ pointer-events:none;animation:air-dot-pulse 3s ease-in-out infinite;
+}
+.stApp .air-mini-bot{background:linear-gradient(145deg,#354d59,#132a34);border-radius:12px;}
+.stApp .air-mini-bot svg{width:35px;height:35px;}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div,
+.stApp .stButton button {transition:border-color .2s ease,box-shadow .2s ease,filter .2s ease!important;}
+.stApp [data-testid="stSelectbox"] [data-baseweb="select"] > div:hover,
+.stApp .stButton button:hover{border-color:#cde6edb0!important;box-shadow:inset 0 1px 1px #fff6,0 3px 13px #91c7c522!important;}
+@keyframes air-card-flow{from{transform:translateX(-6px) translateY(1px);opacity:.32}to{transform:translateX(3px) translateY(-2px);opacity:.58}}
+@keyframes air-card-scan{0%,100%{transform:translateX(-45%);opacity:.35}50%{transform:translateX(160%);opacity:.8}}
+@keyframes air-robot-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+html.air-scroll-busy [data-testid="stMetric"]::before,html.air-scroll-busy [data-testid="stMetric"]::after,
+html.air-scroll-busy [data-testid="stPlotlyChart"]::before,html.air-low-fps [data-testid="stMetric"]::after,
+html.air-tab-hidden [data-testid="stMetric"]::before,html.air-tab-hidden [data-testid="stMetric"]::after,
+html.air-tab-hidden [data-testid="stPlotlyChart"]::before{animation-play-state:paused!important;}
+@media(prefers-reduced-motion:reduce){
+ .stApp [data-testid="stMetric"]::before,.stApp [data-testid="stMetric"]::after,
+ .stApp [data-testid="stPlotlyChart"]::before,.stApp .st-key-air_mini_widget button::before,
+ .stApp .st-key-air_mini_widget button::after{animation:none!important;}
+}
 /* AIRSENSE_TOUCH_LAYOUT: keep tablet and phone controls in the viewport. */
 @media (max-width: 850px), (max-width: 1366px) and (pointer: coarse) {
   .stApp [data-testid="stMainBlockContainer"] {padding-left:16px!important;padding-right:16px!important;}
@@ -1330,11 +1393,7 @@ def format_ist(value):
 def insight(title,lines,risk=False,robot=False):
     icon='<span class="air-live-dot'+(' air-risk-dot' if risk else '')+'" aria-hidden="true"></span>'
     if robot:
-        icon=('<span class="air-mini-bot" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none">'
-              '<path d="M20 5v5M17 5a3 3 0 1 0 6 0" stroke="#e4faff" stroke-width="2" stroke-linecap="round"/>'
-              '<rect x="7" y="11" width="26" height="22" rx="8" fill="#131b27" stroke="#e3e8f2" stroke-width="2"/>'
-              '<circle class="bot-eye" cx="15" cy="20" r="2.7" fill="#91e5cd"/><circle class="bot-eye" cx="25" cy="20" r="2.7" fill="#91e5cd"/>'
-              '<path d="M16 27q4 3 8 0" stroke="#91e5cd" stroke-width="2" stroke-linecap="round"/></svg></span>')
+        icon='<span class="air-mini-bot" aria-hidden="true">'+ '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">\n<defs><linearGradient id="shell" x1="11" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#f3f8fa"/><stop offset=".38" stop-color="#a8bfca"/><stop offset="1" stop-color="#405b68"/></linearGradient><linearGradient id="visor" x1="18" y1="21" x2="48" y2="43"><stop stop-color="#233c48"/><stop offset="1" stop-color="#06141f"/></linearGradient></defs>\n<path d="M23 10h18l2 5 7 2 7 12v17L47 55H17L7 46V29l7-12 7-2z" fill="url(#shell)" stroke="#e1f0f5" stroke-width="1.3" stroke-linejoin="round"/>\n<path d="M9 29h5v15H9zM50 29h5v15h-5z" fill="#2f4e5c"/>\n<path d="M17 22l6-4h18l6 4 5 9v11l-6 6H18l-6-6V31z" fill="url(#visor)" stroke="#7193a1" stroke-width="1.2"/>\n<path d="M18 27l5-4h18l5 4" stroke="#f4fcff" opacity=".32" stroke-width="1.1"/>\n<path class="bot-eye" d="M20 32h8v5h-8zM36 32h8v5h-8z" fill="#a2ffe5"/>\n<path d="M27 43h10" stroke="#6d999c" stroke-width="1.4" stroke-linecap="square"/>\n<path d="M24 51h16M28 9V5h8v4" stroke="#c8ebeb" stroke-width="1.3" stroke-linecap="square"/>\n<path d="M12 45l5 5M52 45l-5 5" stroke="#94e4d3" stroke-width="1.4"/>\n</svg>' +'</span>'
     st.markdown('<div class="air-insight">'+icon+'<div><strong>'+html.escape(title)+'</strong><small>'+
                 '<br>'.join(html.escape(line) for line in lines)+'</small></div></div>',unsafe_allow_html=True)
 
@@ -1384,7 +1443,7 @@ def mini_assistant(current,df,location):
     # This container is viewport-fixed; the panel owns its own scroll region.
     with st.container(key="air_mini_widget"):
         if not st.session_state.get("air_mini_open",False):
-            st.button("🤖",key="air_mini_launcher",help="Open AirSense Mini Assistant",
+            st.button("Open AirSense assistant",key="air_mini_launcher",help="Open AirSense Mini Assistant",
                       on_click=lambda: st.session_state.__setitem__("air_mini_open",True))
             return
         with st.container(key="air_mini_panel"):

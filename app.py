@@ -776,6 +776,43 @@ html.air-low-fps .atmosphere-scenes .scene-bridge-flow {animation-play-state:pau
       transparent calc(100% - var(--air-right-cut,0px)),transparent 100%);
   }
 }
+/* AIRSENSE_TOUCH_LAYOUT: keep tablet and phone controls in the viewport. */
+@media (max-width: 850px), (max-width: 1366px) and (pointer: coarse) {
+  .stApp [data-testid="stMainBlockContainer"] {padding-left:16px!important;padding-right:16px!important;}
+  .stApp [data-testid="stColumn"], .stApp [data-testid="stHorizontalBlock"],
+  .stApp [data-testid="stElementContainer"] {min-width:0!important;}
+  .stApp [data-testid="stPlotlyChart"] {
+    box-sizing:border-box!important;max-width:100%!important;min-width:0!important;
+    padding:8px!important;border-radius:22px!important;
+    content-visibility:visible!important;contain-intrinsic-block-size:none!important;
+  }
+  .stApp [data-testid="stPlotlyChart"] .modebar {display:none!important;}
+  .stApp [data-testid="stPlotlyChart"] .js-plotly-plot,
+  .stApp [data-testid="stPlotlyChart"] .svg-container {max-width:100%!important;touch-action:pan-y!important;}
+  .stApp [data-testid="stPlotlyChart"] .draglayer {pointer-events:none!important;}
+  .stApp [data-testid="stPlotlyChart"] .draglayer * {pointer-events:none!important;}
+  [data-testid="stMainBlockContainer"]::before {animation:none!important;transform:none!important;will-change:auto!important;}
+  [data-testid="stSelectboxVirtualDropdown"] [role="listbox"] {
+    max-height:64vh!important;max-height:64dvh!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+  }
+  [data-testid="stSelectboxVirtualDropdown"] [role="listbox"][aria-label="Navigate to"] [role="option"] {
+    min-height:44px!important;height:auto!important;line-height:1.3!important;
+    padding:10px!important;white-space:normal!important;
+  }
+  .stApp input,.stApp select,.stApp textarea {font-size:16px!important;}
+  .stApp [data-testid="stMetricValue"] {overflow-wrap:anywhere;white-space:normal!important;}
+  .stApp iframe {max-width:100%!important;}
+}
+@media (max-width: 600px) {
+  .stApp [data-testid="stMainBlockContainer"] {padding-left:12px!important;padding-right:12px!important;}
+  .stApp [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]) {
+    flex-wrap:wrap!important;
+  }
+  .stApp [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    flex:1 1 100%!important;width:100%!important;
+  }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -1168,19 +1205,32 @@ def csv_bytes(df):
 
 
 def chart(fig, margin=None):
+    # One responsive figure for all analysis pages. No right-side legend clipping.
+    fig = go.Figure(fig)
+    has_cartesian = any(trace.type not in ("indicator", "pie", "sunburst", "treemap") for trace in fig.data)
+    if has_cartesian:
+        labels = {"us_aqi": "US AQI", "european_aqi": "European AQI"}
+        for trace in fig.data:
+            if trace.name in labels:
+                trace.name = labels[trace.name]
+        fig.update_xaxes(automargin=True)
+        fig.update_yaxes(automargin=True)
+        # Horizontal legends wrap within the chart width, unlike a fixed right legend.
+        if fig.layout.legend.orientation != "h":
+            fig.update_layout(legend=dict(orientation="h", x=0, xanchor="left",
+                y=-0.24, yanchor="top", title_text="", font=dict(size=12)))
+        if fig.layout.title.text:
+            fig.update_layout(title=dict(font=dict(size=15), x=0.01, xanchor="left", automargin=True))
     fig.update_layout(
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color="#e9e9eb", family="Segoe UI, Arial, sans-serif", size=13),
-        margin=margin or dict(l=20, r=20, t=50, b=20),
-        hovermode="x unified"
+        margin=margin or dict(l=20, r=20, t=52, b=42 if has_cartesian else 20),
+        hovermode="x unified",
+        autosize=True
     )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
+    st.plotly_chart(fig, use_container_width=True, config={"responsive": True, "scrollZoom": False})
 
 
 @st.cache_data(ttl=600, max_entries=40, show_spinner=False)

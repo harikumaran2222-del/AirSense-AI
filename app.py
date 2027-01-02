@@ -781,6 +781,8 @@ html.air-low-fps .atmosphere-scenes .scene-bridge-flow {animation-play-state:pau
   .stApp [data-testid="stMainBlockContainer"] {padding-left:16px!important;padding-right:16px!important;}
   .stApp [data-testid="stColumn"], .stApp [data-testid="stHorizontalBlock"],
   .stApp [data-testid="stElementContainer"] {min-width:0!important;}
+  .stApp [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [data-testid="stPlotlyChart"]) {flex-wrap:wrap!important;}
+  .stApp [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] [data-testid="stPlotlyChart"]) > [data-testid="stColumn"] {flex:1 1 100%!important;width:100%!important;}
   .stApp [data-testid="stPlotlyChart"] {
     box-sizing:border-box!important;max-width:100%!important;min-width:0!important;
     padding:8px!important;border-radius:22px!important;
@@ -793,7 +795,7 @@ html.air-low-fps .atmosphere-scenes .scene-bridge-flow {animation-play-state:pau
   .stApp [data-testid="stPlotlyChart"] .draglayer * {pointer-events:none!important;}
   [data-testid="stMainBlockContainer"]::before {animation:none!important;transform:none!important;will-change:auto!important;}
   [data-testid="stSelectboxVirtualDropdown"] [role="listbox"] {
-    max-height:64vh!important;max-height:64dvh!important;overflow-y:auto!important;
+    max-height:min(36vh,320px)!important;max-height:min(36dvh,320px)!important;overflow-y:auto!important;
     -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
   }
   [data-testid="stSelectboxVirtualDropdown"] [role="listbox"][aria-label="Navigate to"] [role="option"] {

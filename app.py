@@ -696,7 +696,7 @@ html.air-low-fps .atmosphere-scenes .scene-bridge-flow {animation-play-state:pau
   padding:7px!important;
 }
 [data-testid="stSelectboxVirtualDropdown"] [role="listbox"]{background:transparent!important;border:none!important;border-radius:18px!important;padding:3px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:thin;}
-/* Show all ten Navigate choices without shifting the dropdown on selection. */
+/* Show Navigate choices without shifting the dropdown on selection. */
 [data-testid="stSelectboxVirtualDropdown"] [role="listbox"][aria-label="Navigate to"] [role="option"] {
   min-height:27px!important;height:27px!important;padding:3px 10px!important;margin:1px!important;line-height:20px!important;
 }
@@ -776,6 +776,27 @@ html.air-low-fps .atmosphere-scenes .scene-bridge-flow {animation-play-state:pau
       transparent calc(100% - var(--air-right-cut,0px)),transparent 100%);
   }
 }
+/* AIRSENSE_INTELLIGENCE - light, composited animations and no overlay. */
+.air-insight{display:flex;align-items:center;gap:12px;min-width:0;border:1px solid #e2e8f060;
+  border-radius:19px;padding:13px 15px;background:linear-gradient(142deg,#d7e0ea20,#19222d91 70%);
+  box-shadow:inset 0 1px 1px #ffffff33,0 8px 20px #0002;margin:8px 0;overflow-wrap:anywhere;
+  animation:air-insight-in .45s ease-out both;}
+.air-insight strong{display:block;color:#f5f7fb;font-size:16px;}
+.air-insight small{display:block;color:#c8d3e2;line-height:1.45;}
+.air-mini-bot{width:44px;height:44px;border-radius:14px;flex:0 0 44px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#9faab8,#344152);border:1px solid #f2f6ff9e;box-shadow:inset 0 1px 2px #fff9;
+  animation:air-mini-bob 3.4s ease-in-out infinite;will-change:transform;}
+.air-mini-bot svg{width:32px;height:32px;}
+.air-mini-bot .bot-eye{animation:air-bot-blink 6s ease-in-out infinite;}
+.air-live-dot{width:10px;height:10px;flex:0 0 10px;border-radius:50%;background:#7bd6ab;
+  box-shadow:0 0 0 4px #7bd6ab24;animation:air-dot-pulse 3s ease-in-out infinite;}
+.air-risk-dot{background:#f6aa64;box-shadow:0 0 0 4px #f6aa6425;}
+@keyframes air-insight-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes air-mini-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes air-bot-blink{0%,45%,52%,100%{opacity:1}49%{opacity:.14}}
+@keyframes air-dot-pulse{0%,100%{opacity:1}50%{opacity:.48}}
+@media(prefers-reduced-motion:reduce){.air-insight,.air-mini-bot,.air-mini-bot *,.air-live-dot{animation:none!important;}}
+@media(max-width:600px){.air-insight{padding:11px 12px;gap:10px;}.air-mini-bot{width:39px;height:39px;flex-basis:39px;}}
 /* AIRSENSE_TOUCH_LAYOUT: keep tablet and phone controls in the viewport. */
 @media (max-width: 850px), (max-width: 1366px) and (pointer: coarse) {
   .stApp [data-testid="stMainBlockContainer"] {padding-left:16px!important;padding-right:16px!important;}
@@ -1109,7 +1130,9 @@ def load_air(lat, lon):
     df = pd.DataFrame(data["hourly"])
     df["time"] = pd.to_datetime(df["time"])
 
-    return df, data.get("current", {})
+    current=dict(data.get("current", {}))
+    current["_loaded_at_utc"]=pd.Timestamp.now(tz="UTC").isoformat()
+    return df,current
 
 
 @st.cache_resource(show_spinner=False)
@@ -1204,6 +1227,151 @@ def bar_figure(df, **kwargs):
 @st.cache_data(ttl=600, max_entries=12, show_spinner=False)
 def csv_bytes(df):
     return df.to_csv(index=False).encode("utf-8")
+
+
+CITY_SAMPLES={
+    "india": (("Mannargudi",10.6663,79.4506),("Chennai",13.0827,80.2707),("Tiruchirappalli",10.7905,78.7047),
+              ("Bengaluru",12.9716,77.5946),("Delhi",28.6139,77.2090),("Mumbai",19.0760,72.8777),
+              ("Hyderabad",17.3850,78.4867),("Kolkata",22.5726,88.3639)),
+    "world": (("London, UK",51.5072,-0.1276),("New York, USA",40.7128,-74.0060),("Tokyo, Japan",35.6762,139.6503),
+              ("Singapore",1.3521,103.8198),("Paris, France",48.8566,2.3522),("Dubai, UAE",25.2048,55.2708),
+              ("Sydney, Australia",-33.8688,151.2093),("Delhi, India",28.6139,77.2090))
+}
+
+
+def forecast_risk(df,now=None):
+    now=pd.Timestamp.now(tz="Asia/Kolkata").tz_localize(None) if now is None else pd.Timestamp(now)
+    if now.tzinfo is not None:
+        now=now.tz_convert("Asia/Kolkata").tz_localize(None)
+    future=df.loc[(df["time"]>=now)&(df["time"]<=now+pd.Timedelta(days=7)),["time","us_aqi"]].copy()
+    future["us_aqi"]=pd.to_numeric(future["us_aqi"],errors="coerce")
+    future=future.dropna(subset=["us_aqi"]).sort_values("time")
+    if future.empty:
+        return None
+    peak=future.loc[future["us_aqi"].idxmax()]
+    high=future[future["us_aqi"]>100]
+    return {"peak_aqi":float(peak["us_aqi"]),"peak_time":peak["time"],
+            "first_risk":None if high.empty else high.iloc[0]["time"],"risk_hours":len(high)}
+
+
+def format_ist(value):
+    if value is None or pd.isna(value):
+        return "Unavailable"
+    try:
+        stamp=pd.Timestamp(value)
+        if stamp.tzinfo is not None:
+            stamp=stamp.tz_convert("Asia/Kolkata")
+        return stamp.strftime("%d %b, %I:%M %p")+" IST"
+    except (ValueError,TypeError):
+        return "Unavailable"
+
+
+def insight(title,lines,risk=False,robot=False):
+    icon='<span class="air-live-dot'+(' air-risk-dot' if risk else '')+'" aria-hidden="true"></span>'
+    if robot:
+        icon=('<span class="air-mini-bot" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none">'
+              '<path d="M20 5v5M17 5a3 3 0 1 0 6 0" stroke="#e4faff" stroke-width="2" stroke-linecap="round"/>'
+              '<rect x="7" y="11" width="26" height="22" rx="8" fill="#131b27" stroke="#e3e8f2" stroke-width="2"/>'
+              '<circle class="bot-eye" cx="15" cy="20" r="2.7" fill="#91e5cd"/><circle class="bot-eye" cx="25" cy="20" r="2.7" fill="#91e5cd"/>'
+              '<path d="M16 27q4 3 8 0" stroke="#91e5cd" stroke-width="2" stroke-linecap="round"/></svg></span>')
+    st.markdown('<div class="air-insight">'+icon+'<div><strong>'+html.escape(title)+'</strong><small>'+
+                '<br>'.join(html.escape(line) for line in lines)+'</small></div></div>',unsafe_allow_html=True)
+
+
+def freshness_panel(current):
+    insight("Data freshness",["Modeled reading: "+format_ist(current.get("time")),
+             "Loaded into app cache: "+format_ist(current.get("_loaded_at_utc"))])
+    st.caption("Open-Meteo / CAMS modeled data; cache refreshes on access after 10 minutes. Not a local sensor reading.")
+
+
+def risk_panel(df):
+    risk=forecast_risk(df)
+    if risk is None:
+        st.info("Forecast risk unavailable: no valid future AQI readings.")
+        return
+    first=risk["first_risk"]
+    summary=("No modeled hourly US AQI above 100." if first is None else
+             f'{risk["risk_hours"]} forecast hours above US AQI 100. First: {format_ist(first)}.')
+    insight("Forecast risk outlook",[summary,f'Peak: {risk["peak_aqi"]:.0f} at {format_ist(risk["peak_time"])}'],risk=first is not None)
+    st.caption("Modeled hourly forecast, not a guarantee; all forecast timestamps are IST.")
+
+
+def assistant_answer(question,current,df,location):
+    q=question.strip().lower()
+    value=current.get("us_aqi")
+    if any(x in q for x in ("forecast","tomorrow","peak","risk")):
+        risk=forecast_risk(df)
+        if risk is None:
+            return "Forecast data is unavailable for this location."
+        first=risk["first_risk"]
+        later=(" No modeled hourly reading exceeds 100." if first is None else
+               f" First modeled hour above 100: {format_ist(first)}.")
+        return f'Peak modeled US AQI: {risk["peak_aqi"]:.0f} at {format_ist(risk["peak_time"])}.'+later
+    if any(x in q for x in ("pm2","pm10","pollutant")):
+        return ("PM2.5 and PM10 are airborne particles up to 2.5 and 10 micrometers in diameter. "+
+                f"Modeled PM2.5: {value_text(current.get('pm2_5'))} µg/m³; PM10: {value_text(current.get('pm10'))} µg/m³.")
+    if any(x in q for x in ("source","data","updated","time")):
+        return f"Open-Meteo / CAMS modeled data for {location}; reading: {format_ist(current.get('time'))}. App cache: {format_ist(current.get('_loaded_at_utc'))}."
+    if any(x in q for x in ("aqi","air","quality")) or not q:
+        if value is None or pd.isna(value):
+            return "AQI summarizes air pollution. Current modeled US AQI is unavailable."
+        return f"Modeled US AQI in {location}: {value:.0f} ({category(value)[0]}). Higher AQI generally means worse air quality."
+    return "I am a built-in rule-based guide. Ask about AQI, pollutants, forecast risk or data timestamps."
+
+
+def mini_assistant(current,df,location):
+    insight("AirSense Mini Assistant",["Ask about the current location, pollution and forecast."],robot=True)
+    with st.expander("Open mini assistant",expanded=False):
+        prompts=["What does the current AQI mean?","Explain PM2.5 and PM10","What is the forecast risk?","Where does the data come from?"]
+        question=st.selectbox("Quick question",prompts,key="air_mini_prompt")
+        custom=st.text_input("Or ask an AQI question",max_chars=180,key="air_mini_custom")
+        st.info(assistant_answer(custom or question,current,df,location))
+        st.caption("Rule-based assistant using displayed data, not a general-purpose AI or medical advisor.")
+
+
+@st.cache_data(ttl=600,max_entries=4,show_spinner=False)
+def city_ranking(region):
+    cities=CITY_SAMPLES[region]
+    rows=fetch(AIR,{"latitude":",".join(str(c[1]) for c in cities),"longitude":",".join(str(c[2]) for c in cities),
+                    "current":"us_aqi","timezone":"Asia/Kolkata"})
+    if not isinstance(rows,list) or len(rows)!=len(cities):
+        raise ValueError("Incomplete city sample")
+    result=[]
+    for (name,_,_),row in zip(cities,rows):
+        current=row.get("current",{})
+        aqi=current.get("us_aqi")
+        if aqi is None or pd.isna(aqi):
+            continue
+        result.append({"City":name,"US AQI":float(aqi),"Category":category(aqi)[0],
+                       "Reading time (IST)":format_ist(current.get("time"))})
+    table=pd.DataFrame(result,columns=["City","US AQI","Category","Reading time (IST)"])
+    if not table.empty:
+        table=table.sort_values(["US AQI","City"]).reset_index(drop=True)
+        table.insert(0,"Rank",table["US AQI"].rank(method="min").astype(int))
+    return table
+
+
+def city_rankings_page(region):
+    st.header("City Air Quality Rankings")
+    st.caption(("India" if region=="india" else "World")+" · 8 selected cities · lower modeled US AQI ranks first. Sample only, not an official or exhaustive ranking.")
+    try:
+        ranking=city_ranking(region)
+    except Exception:
+        st.warning("City ranking temporarily unavailable. Other AirSense tools remain available.")
+        return
+    if ranking.empty:
+        st.warning("No current modeled AQI readings available for the sample.")
+        return
+    first,last=ranking.iloc[0],ranking.iloc[-1]
+    insight("Lowest in this sample",[f'{first["City"]} · US AQI {first["US AQI"]:.0f}'])
+    insight("Highest in this sample",[f'{last["City"]} · US AQI {last["US AQI"]:.0f}'],risk=True)
+    fig=px.bar(ranking.sort_values("US AQI",ascending=False),x="US AQI",y="City",orientation="h",
+               title="Selected city US AQI",color="US AQI",color_continuous_scale=["#4ab68b","#ebc75d","#ef7b71"])
+    fig.update_coloraxes(showscale=False)
+    fig.update_layout(height=420)
+    chart(fig,margin=dict(l=10,r=15,t=48,b=35))
+    st.dataframe(ranking,hide_index=True,use_container_width=True)
+    st.caption(f"{len(ranking)} of {len(CITY_SAMPLES[region])} modeled readings available. Source: Open-Meteo / CAMS; cached 10 minutes.")
 
 
 def chart(fig, margin=None):
@@ -2152,11 +2320,14 @@ def forecast_page(df):
         value_text(future["us_aqi"].min())
     )
 
-    trend(
-        future,
-        ["us_aqi", "european_aqi"],
-        "Upcoming Air Quality Forecast"
-    )
+    risk_panel(future)
+    outlook=trend_figure(future,["us_aqi","european_aqi"],"Upcoming Air Quality Forecast")
+    elevated=future[future["us_aqi"]>100]
+    if not elevated.empty:
+        outlook.add_scatter(x=elevated["time"],y=elevated["us_aqi"],mode="markers",
+                            name="US AQI >100",marker=dict(size=5,color="#f6aa64"))
+    outlook.add_hline(y=100,line_dash="dot",line_color="#f6aa64",opacity=.7)
+    chart(outlook)
 
     trend(
         future,
@@ -3285,7 +3456,7 @@ def region_navigation():
     page = c1.selectbox("Navigate to", [
         "Dashboard", "Pollutant Analysis", "Historical Analysis", "7-Day Forecast",
         "Machine Learning Lab", "Weather Intelligence", "City Comparison",
-        "Environmental Alerts", "Download Data", "About Project"
+        "City Rankings", "Environmental Alerts", "Download Data", "About Project"
     ], key="page_navigation")
     c2.markdown("**India dashboard**" if india else "**World dashboard**")
     c2.caption("All readings correspond to the selected location, not a country-wide average.")
@@ -3301,6 +3472,9 @@ def location_dashboard(region, page):
     india = region == "india"
     try:
 
+        if page=="City Rankings":
+            city_rankings_page(region)
+            return
         point = world_map(region)
         if point is None:
             st.info("Select an Indian city to view its dashboard." if india else "Select a location on the world map.")
@@ -3363,10 +3537,11 @@ def location_dashboard(region, page):
                 "Local Time: %d-%m-%Y | %I:%M:%S %p"))
         else:
             st.caption("Local time unavailable")
-        st.caption(f"AQI Data Time: {current.get('time', 'Unavailable')} (IST)")
+        freshness_panel(current)
         airscape_state(current.get("us_aqi"), st.session_state.get("play_motion", True))
         if page == "Dashboard":
             map_country_card(map_info, current, region)
+            mini_assistant(current,df,location)
             dashboard(df, current, location)
 
         elif page == "Pollutant Analysis":

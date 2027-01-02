@@ -897,7 +897,7 @@ html.air-low-fps .atmosphere-scenes .scene-bridge-flow {animation-play-state:pau
 .stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button p{font-size:1px!important;color:transparent!important;line-height:0!important;}
 .stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button::before{
  content:"";position:absolute;inset:7px;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgYXJpYS1oaWRkZW49InRydWUiPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNoZWxsIiB4MT0iMTEiIHkxPSI4IiB4Mj0iNTIiIHkyPSI1OCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNmM2Y4ZmEiLz48c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iI2E4YmZjYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzQwNWI2OCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ2aXNvciIgeDE9IjE4IiB5MT0iMjEiIHgyPSI0OCIgeTI9IjQzIj48c3RvcCBzdG9wLWNvbG9yPSIjMjMzYzQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDYxNDFmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxwYXRoIGQ9Ik0yMyAxMGgxOGwyIDUgNyAyIDcgMTJ2MTdMNDcgNTVIMTdMNyA0NlYyOWw3LTEyIDctMnoiIGZpbGw9InVybCgjc2hlbGwpIiBzdHJva2U9IiNlMWYwZjUiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik05IDI5aDV2MTVIOXpNNTAgMjloNXYxNWgtNXoiIGZpbGw9IiMyZjRlNWMiLz4KPHBhdGggZD0iTTE3IDIybDYtNGgxOGw2IDQgNSA5djExbC02IDZIMThsLTYtNlYzMXoiIGZpbGw9InVybCgjdmlzb3IpIiBzdHJva2U9IiM3MTkzYTEiIHN0cm9rZS13aWR0aD0iMS4yIi8+CjxwYXRoIGQ9Ik0xOCAyN2w1LTRoMThsNSA0IiBzdHJva2U9IiNmNGZjZmYiIG9wYWNpdHk9Ii4zMiIgc3Ryb2tlLXdpZHRoPSIxLjEiLz4KPHBhdGggY2xhc3M9ImJvdC1leWUiIGQ9Ik0yMCAzMmg4djVoLTh6TTM2IDMyaDh2NWgtOHoiIGZpbGw9IiNhMmZmZTUiLz4KPHBhdGggZD0iTTI3IDQzaDEwIiBzdHJva2U9IiM2ZDk5OWMiIHN0cm9rZS13aWR0aD0iMS40IiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik0yNCA1MWgxNk0yOCA5VjVoOHY0IiBzdHJva2U9IiNjOGViZWIiIHN0cm9rZS13aWR0aD0iMS4zIiBzdHJva2UtbGluZWNhcD0ic3F1YXJlIi8+CjxwYXRoIGQ9Ik0xMiA0NWw1IDVNNTIgNDVsLTUgNSIgc3Ryb2tlPSIjOTRlNGQzIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8L3N2Zz4=") center/contain no-repeat;
- pointer-events:none;animation:air-robot-hover 4.5s ease-in-out infinite;
+ pointer-events:none;transform-origin:50% 66%;animation:air-robot-hover 3s ease-in-out infinite;
 }
 .stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button::after{
  content:"";position:absolute;inset:auto 15px 3px;height:2px;border-radius:1px;background:#a2ffe5;opacity:.8;
@@ -911,7 +911,21 @@ html.air-low-fps .atmosphere-scenes .scene-bridge-flow {animation-play-state:pau
 .stApp .stButton button:hover{border-color:#cde6edb0!important;box-shadow:inset 0 1px 1px #fff6,0 3px 13px #91c7c522!important;}
 @keyframes air-card-flow{from{transform:translateX(-6px) translateY(1px);opacity:.32}to{transform:translateX(3px) translateY(-2px);opacity:.58}}
 @keyframes air-card-scan{0%,100%{transform:translateX(-45%);opacity:.35}50%{transform:translateX(160%);opacity:.8}}
-@keyframes air-robot-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+/* A three-second friendly head nod; the fixed hit target never moves. */
+@keyframes air-robot-hover{
+  0%,12%,100%{transform:perspective(90px) rotateX(0) rotateZ(0) translateY(0)}
+  30%{transform:perspective(90px) rotateX(17deg) rotateZ(-7deg) translateY(1.5px)}
+  47%{transform:perspective(90px) rotateX(-7deg) rotateZ(0) translateY(-1.5px)}
+  65%{transform:perspective(90px) rotateX(13deg) rotateZ(7deg) translateY(1px)}
+  82%{transform:perspective(90px) rotateX(0) rotateZ(0) translateY(0)}
+}
+.stApp .air-mini-bot{animation:none!important;}
+.stApp .air-mini-bot svg{transform-origin:50% 66%;animation:air-robot-hover 3s ease-in-out infinite;}
+.stApp .air-mini-bot .bot-eye{animation:air-bot-blink 3s ease-in-out infinite;}
+html.air-tab-hidden .st-key-air_mini_widget button::before,html.air-tab-hidden .air-mini-bot svg,
+html.air-tab-hidden .air-mini-bot .bot-eye{animation-play-state:paused!important;}
+@media(prefers-reduced-motion:reduce){.stApp .air-mini-bot svg,.stApp .air-mini-bot .bot-eye{animation:none!important;}}
+
 html.air-scroll-busy [data-testid="stMetric"]::before,html.air-scroll-busy [data-testid="stMetric"]::after,
 html.air-scroll-busy [data-testid="stPlotlyChart"]::before,html.air-low-fps [data-testid="stMetric"]::after,
 html.air-tab-hidden [data-testid="stMetric"]::before,html.air-tab-hidden [data-testid="stMetric"]::after,

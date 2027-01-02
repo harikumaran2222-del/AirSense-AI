@@ -797,6 +797,67 @@ html.air-low-fps .atmosphere-scenes .scene-bridge-flow {animation-play-state:pau
 @keyframes air-dot-pulse{0%,100%{opacity:1}50%{opacity:.48}}
 @media(prefers-reduced-motion:reduce){.air-insight,.air-mini-bot,.air-mini-bot *,.air-live-dot{animation:none!important;}}
 @media(max-width:600px){.air-insight{padding:11px 12px;gap:10px;}.air-mini-bot{width:39px;height:39px;flex-basis:39px;}}
+/* AIRSENSE_FLOATING_ASSISTANT: pinned launcher, scrollable panel, safe touch area. */
+.stApp .st-key-air_mini_widget{
+  position:fixed!important;right:max(20px,env(safe-area-inset-right))!important;
+  bottom:max(76px,calc(env(safe-area-inset-bottom) + 56px))!important;
+  left:auto!important;top:auto!important;width:64px!important;max-width:calc(100vw - 24px)!important;
+  z-index:9900!important;gap:0!important;box-sizing:border-box!important;
+}
+.stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button{
+  width:64px!important;min-width:64px!important;height:64px!important;padding:0!important;border-radius:23px!important;
+  border:2px solid #d7f5f3a8!important;background:linear-gradient(145deg,#7f9c9a,#253d45 70%,#162a32)!important;
+  box-shadow:inset 0 2px 2px #fff6,0 8px 22px #0007!important;
+  transition:filter .2s,box-shadow .2s!important;animation:air-float-bot 4s ease-in-out infinite!important;
+}
+.stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button p{font-size:30px!important;line-height:1!important;}
+.stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button:hover{filter:brightness(1.16);}
+.stApp .st-key-air_mini_widget:has(.st-key-air_mini_panel){
+  width:min(390px,calc(100vw - 28px))!important;max-height:76vh!important;max-height:min(76dvh,610px)!important;
+  background:linear-gradient(142deg,#31404b,#131b25 70%)!important;border:1px solid #e0eef4ad!important;
+  border-radius:23px!important;box-shadow:0 14px 40px #000a,inset 0 1px 2px #fff5!important;
+  padding:12px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.stApp .st-key-air_mini_widget .st-key-air_mini_close{position:sticky!important;top:0!important;z-index:2!important;background:#25333f!important;border-radius:12px!important;}
+.stApp .st-key-air_mini_widget .air-insight{margin:0!important;padding:9px!important;}
+.stApp .st-key-air_mini_widget .stRadio [role="radiogroup"]{padding:8px!important;}
+.stApp .st-key-air_mini_widget .stRadio label{min-height:34px;overflow-wrap:anywhere;}
+.stApp .st-key-air_mini_widget .stAlert{padding:12px!important;overflow-wrap:anywhere;}
+@keyframes air-float-bot{0%,100%{box-shadow:inset 0 2px 2px #fff6,0 8px 22px #0007}50%{box-shadow:inset 0 2px 2px #fff6,0 8px 24px #8be0cb66}}
+@media(max-width:600px){
+ .stApp .st-key-air_mini_widget{right:14px!important;bottom:max(72px,calc(env(safe-area-inset-bottom) + 50px))!important;width:56px!important;}
+ .stApp .st-key-air_mini_widget:not(:has(.st-key-air_mini_panel)) .stButton button{width:56px!important;min-width:56px!important;height:56px!important;border-radius:20px!important;}
+ .stApp .st-key-air_mini_widget:has(.st-key-air_mini_panel){width:calc(100vw - 28px)!important;max-height:min(72dvh,560px)!important;}
+}
+@media(prefers-reduced-motion:reduce){.stApp .st-key-air_mini_widget button{animation:none!important;}}
+/* Distinct atmospheric metric cards; quiet contours under high-contrast content. */
+.stApp [data-testid="stMetric"]{
+  --card-tint:rgba(159,194,188,.19);--card-edge:#b9ded3a0;
+  position:relative!important;isolation:isolate;overflow:hidden!important;
+  background:radial-gradient(ellipse at 96% 0%,var(--card-tint),transparent 70%),
+             linear-gradient(152deg,#38444ccc,#18242cd9 61%,#26343edb)!important;
+  border-color:var(--card-edge)!important;
+  box-shadow:inset 0 1px 0 #fff6,0 8px 22px #0003!important;
+  padding:18px!important;min-height:110px!important;
+}
+.stApp [data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"]{--card-tint:rgba(225,180,111,.23);--card-edge:#ebc98e90;}
+.stApp [data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"]{--card-tint:rgba(177,174,224,.20);--card-edge:#c6c0e890;}
+.stApp [data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"]{--card-tint:rgba(216,137,136,.23);--card-edge:#eab2b290;}
+.stApp [data-testid="stMetric"]::after{
+  content:"";position:absolute;z-index:-1;pointer-events:none;right:-14px;top:-24px;width:128px;height:104px;
+  border:1px solid var(--card-edge);border-radius:49%;transform:rotate(-32deg);
+  box-shadow:0 0 0 13px #ffffff08,0 0 0 26px #ffffff06,0 0 0 39px #ffffff04;
+}
+.stApp [data-testid="stMetricLabel"]{color:#edf4f7!important;}
+.stApp [data-testid="stMetricValue"]{color:#fff!important;text-shadow:0 1px 9px #0004;}
+.stApp [data-testid="stPlotlyChart"]{
+  background:radial-gradient(ellipse at 8% 0%,#657e8e40,transparent 48%),linear-gradient(148deg,#27323ebf,#18222aeb 70%)!important;
+  border-color:#c5d6de91!important;
+}
+.stApp [data-testid="stColumn"]:nth-child(2) [data-testid="stPlotlyChart"]{
+  background:radial-gradient(ellipse at 92% 0%,#6f8d8540,transparent 50%),linear-gradient(148deg,#263a3abb,#18222aeb 70%)!important;
+}
 /* AIRSENSE_TOUCH_LAYOUT: keep tablet and phone controls in the viewport. */
 @media (max-width: 850px), (max-width: 1366px) and (pointer: coarse) {
   .stApp [data-testid="stMainBlockContainer"] {padding-left:16px!important;padding-right:16px!important;}
@@ -1320,13 +1381,21 @@ def assistant_answer(question,current,df,location):
 
 
 def mini_assistant(current,df,location):
-    insight("AirSense Mini Assistant",["Ask about the current location, pollution and forecast."],robot=True)
-    with st.expander("Open mini assistant",expanded=False):
-        prompts=["What does the current AQI mean?","Explain PM2.5 and PM10","What is the forecast risk?","Where does the data come from?"]
-        question=st.radio("Quick question",prompts,key="air_mini_prompt",on_change=lambda: st.session_state.__setitem__("air_mini_custom",""))
-        custom=st.text_input("Or ask an AQI question",max_chars=180,key="air_mini_custom")
-        st.info(assistant_answer(custom or question,current,df,location))
-        st.caption("Rule-based assistant using displayed data, not a general-purpose AI or medical advisor.")
+    # This container is viewport-fixed; the panel owns its own scroll region.
+    with st.container(key="air_mini_widget"):
+        if not st.session_state.get("air_mini_open",False):
+            st.button("🤖",key="air_mini_launcher",help="Open AirSense Mini Assistant",
+                      on_click=lambda: st.session_state.__setitem__("air_mini_open",True))
+            return
+        with st.container(key="air_mini_panel"):
+            st.button("Close assistant ×",key="air_mini_close",use_container_width=True,
+                      on_click=lambda: st.session_state.__setitem__("air_mini_open",False))
+            insight("AirSense Mini Assistant",[location or "Select a location on the dashboard."],robot=True)
+            prompts=["What does the current AQI mean?","Explain PM2.5 and PM10","What is the forecast risk?","Where does the data come from?"]
+            question=st.radio("Quick question",prompts,key="air_mini_prompt",on_change=lambda: st.session_state.__setitem__("air_mini_custom",""))
+            custom=st.text_input("Or ask an AQI question",max_chars=180,key="air_mini_custom")
+            st.info(assistant_answer(custom or question,current,df,location or "the selected location"))
+            st.caption("Rule-based guide using modeled data; not a general-purpose AI or medical advisor.")
 
 
 @st.cache_data(ttl=600,max_entries=4,show_spinner=False)
@@ -3465,6 +3534,12 @@ def region_navigation():
     air_divider(0)
 
     location_dashboard(region, page)
+    ctx=st.session_state.get("air_mini_context_"+region)
+    point=st.session_state.get(region_map_key(region,"location"))
+    if ctx and ctx["point"]==point:
+        mini_assistant(ctx["current"],ctx["df"],ctx["location"])
+    else:
+        mini_assistant({},pd.DataFrame({"time":pd.Series(dtype="datetime64[ns]"),"us_aqi":pd.Series(dtype=float)}),"")
 
 
 def location_dashboard(region, page):
@@ -3537,11 +3612,11 @@ def location_dashboard(region, page):
                 "Local Time: %d-%m-%Y | %I:%M:%S %p"))
         else:
             st.caption("Local time unavailable")
+        st.session_state["air_mini_context_"+region]={"point":point,"current":current,"df":df,"location":location}
         freshness_panel(current)
         airscape_state(current.get("us_aqi"), st.session_state.get("play_motion", True))
         if page == "Dashboard":
             map_country_card(map_info, current, region)
-            mini_assistant(current,df,location)
             dashboard(df, current, location)
 
         elif page == "Pollutant Analysis":

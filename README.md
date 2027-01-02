@@ -14,6 +14,11 @@ Explore modeled air-quality data, compare locations, visualize pollution trends 
 - Side-by-side city comparison and CSV data export.
 - Educational machine-learning experiments using Random Forest and Gradient Boosting, with MAE, RMSE and R² evaluation metrics.
 - AQI threshold alerts and responsive dashboard design.
+- Modeled reading timestamps and app-cache freshness indicators.
+- Forecast risk outlook with predicted peak, first elevated AQI hour and highlighted hours above US AQI 100.
+- Comparative AQI rankings for eight selected cities in each India and World view (a curated sample, not an official leaderboard).
+- Floating, animated rule-based AQI assistant with quick questions and location-specific pollutant, forecast and data-source explanations.
+- Responsive phone, tablet and desktop layouts with atmospheric vector artwork and reduced-motion support.
 
 ## Technology stack
 
